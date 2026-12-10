@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Management OS · AI Ads 21–28</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Manrope:wght@400;600&display=swap">
+<style>
+/* Same look as the V2 and HT share pages: paper ground with a faint grid, ink-outlined cards, hard offset shadows. */
+:root{--paper:#F1EADB;--ink:#151515;--soft:#6b665c;--red:#E5412F;--yel:#FFD21F;--green:#1D4437;--card:#FBF7EE;--white:#fff;--d:"Archivo",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 "Manrope",system-ui,sans-serif;background-image:repeating-linear-gradient(0deg,rgba(21,21,21,.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(21,21,21,.06) 0 1px,transparent 1px 48px)}
+.wrap{max-width:1040px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left))}
+.kick{font:800 13px var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+h1{font:900 clamp(40px,7vw,76px)/.95 var(--d);font-stretch:78%;text-transform:uppercase;margin:10px 0 18px;text-wrap:balance}
+h1 mark{background:var(--yel);padding:0 .12em;box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
+.lede{max-width:640px;color:var(--soft);margin:0 0 14px}
+.btn{font:800 12px var(--d);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 11px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;background:var(--white)}
+.btn svg{width:15px;height:15px}
+.btn.open{background:var(--yel)}
+.btn.done{background:var(--green);color:var(--white)}
+.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2{font:900 30px var(--d);font-stretch:80%;text-transform:uppercase;margin:56px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{background:var(--ink);color:var(--white);font-size:16px;padding:4px 10px}
+.gnote{color:var(--soft);margin:0 0 20px;max-width:680px}
+.gnote b{color:var(--ink)}
+.gbtn{margin:0 0 22px}
+/* Desktop: two ads side by side. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;align-items:start}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pv{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#000}
+.pv.st{aspect-ratio:4/5;background:#eee}
+.pv.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pv iframe{position:absolute;left:0;top:0;width:540px;height:960px;border:0;transform-origin:0 0;display:block}
+.pv.miss{background:#1f1f1f}
+.pv.miss img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.4}
+.pv.miss .lab{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 26px/1.1 var(--d);font-stretch:80%;text-transform:uppercase;color:var(--yel);padding:0 20px}
+/* Carousel: swipe sideways through the slides. */
+.car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.pv.st .car img{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;display:block}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--white);padding:0;cursor:pointer}
+.dot.on{background:var(--yel)}
+.meta{padding:14px 16px 16px;border-top:3px solid var(--ink)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name{font:900 24px/1.05 var(--d);font-stretch:82%;text-transform:uppercase}
+.kind{font:800 11px var(--d);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:2px solid var(--ink);background:var(--white)}
+.idx{margin-left:auto;font:800 12px var(--d);color:var(--soft);letter-spacing:.08em}
+.note{font-size:14px;color:var(--soft);margin-top:6px}
+.links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer{margin-top:50px;color:var(--soft);font-size:13px}
+.total{font-size:22px;margin:6px 0 18px}.total b{font-size:30px}.total span{opacity:.6;font-size:16px;margin-left:6px}
+/* Phone: one ad per screen; swipe up for the next one. */
+@media (max-width:700px){
+  html{scroll-snap-type:y mandatory}
+  .wrap{padding-top:28px}
+  .hero,.ghead{scroll-snap-align:start}
+  .hero{min-height:60svh}
+  h2{margin:32px 0 8px}
+  .grid{grid-template-columns:1fr;gap:0}
+  .slot{scroll-snap-align:start;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:12px 0}
+  .card{width:min(100%,calc((100svh - 190px) * 9 / 16));box-shadow:6px 6px 0 var(--ink)}
+  .name{font-size:20px}
+  .note{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">The Scaling Engine · Management OS</div>
+    <h1>AI Ads <mark>21–28</mark></h1>
+    <p class="lede">The 8 new AI Alex ads for Management OS: lip-synced Alex, captions and new-style B-roll, each ending on “click the link below”. Press play to watch any ad right here, or copy its link.</p>
+    <p class="total">Total ads: <b id="n0"></b> <span id="n0s"></span></p>
+    <button class="btn" id="all"></button>
+  </div>
+  <div id="groups"></div>
+  <footer>Every link is public: anyone with the link can watch, no Google sign-in needed.</footer>
+</div>
+<script>
+// [name, kind, Drive id]. Kinds: v = video.
+const GROUPS = [
+  { key: "ai", title: "AI Ads 21–28", sub: "Management OS · low ticket",
+    note: "All in the Drive folder “Low Tickets - Aug & Sep”.",
+    ads: [
+      ["AI Ad 21 - Bottleneck", "v", "1vw_6VfUItP8VymAClAC9E3q42WtuSSDi"],
+      ["AI Ad 22 - The Exact System", "v", "1N6c0z7GEPt4CjbdD86bhFqeij1_CR32t"],
+      ["AI Ad 23 - Without Burning Out", "v", "1A2ORebYJvyhADyOmA-ZWgogXfcVHo-gP"],
+      ["AI Ad 24 - Rule of Thumb", "v", "12H2OsVLj-csyxaB2KHSJvOXFWJT4L5yO"],
+      ["AI Ad 25 - Casual Hand-Off", "v", "134l8x4D7IFLjeggZXM7uz_7pVLeQom0Y"],
+      ["AI Ad 26 - Redo Their Work", "v", "14LwUcJTI1dPxlS-HoDoMbWvndaUtkZ41"],
+      ["AI Ad 27 - Who Does Everyone Call", "v", "1ZtZmaE2RxiTCgOhLi-YBripWk5Vn5ykx"],
+      ["AI Ad 28 - Prisoner of Your Restaurant", "v", "1y6rzF3Hjak8VaqeuMdqu5VxE-1zsuke8"],
+    ] },
+];
+const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+const fileLink = (id) => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
+const folderLink = (id) => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
+const urlOf = ([, k, id]) => (k === "x" ? null : k === "c" ? folderLink(id) : fileLink(id));
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const KIND = { v: "Video", s: "Static", c: "Carousel", x: "Missing" };
+const preview = ([name, k, id, imgs]) => {
+  if (k === "v") return `<div class="pv"><iframe loading="lazy" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(name)}"></iframe></div>`;
+  if (k === "c") return `<div class="pv st"><div class="car">${imgs.map((src, j) => `<img loading="lazy" src="${src}" alt="${esc(name)} slide ${j + 1}">`).join("")}</div><div class="dots">${imgs.map((_, j) => `<button class="dot${j ? "" : " on"}" aria-label="Slide ${j + 1}"></button>`).join("")}</div></div>`;
+  if (k === "x") return `<div class="pv st miss"><img loading="lazy" src="${imgs[0]}" alt=""><span class="lab">Link needed</span></div>`;
+  return `<div class="pv st"><img loading="lazy" src="${imgs[0]}" alt="${esc(name)}"></div>`;
+};
+const cardH = (ad, i, n) => {
+  const [name, k, , , note] = ad; const url = urlOf(ad);
+  return `<div class="slot"><article class="card">${preview(ad)}
+    <div class="meta">
+      <div class="row"><span class="name">${esc(name)}</span><span class="kind">${KIND[k]}</span><span class="idx">${i + 1} / ${n}</span></div>
+      ${note ? `<div class="note">${esc(note)}</div>` : ""}
+      ${url ? `<div class="links"><a class="btn open" href="${url}" target="_blank" rel="noopener">Open in Drive</a><button class="btn copy" data-url="${url}" aria-label="Copy Drive link for ${esc(name)}">${COPY}<span>Copy link</span></button></div>` : ""}
+    </div></article></div>`;
+};
+const listText = (ads) => ads.filter(urlOf).map((a) => a[0] + ": " + urlOf(a)).join("\n");
+document.getElementById("groups").innerHTML = GROUPS.map((g) => {
+  const n = g.ads.filter(urlOf).length;
+  return `<div class="ghead"><h2>${g.title} <span class="n">${g.ads.length}</span></h2>
+    <p class="gnote"><b>${g.sub}.</b> ${g.note}</p>
+    <button class="btn gbtn copyg" data-g="${g.key}">${COPY}<span>Copy ${n} links</span></button></div>
+    <div class="grid">${g.ads.map((a, i) => cardH(a, i, g.ads.length)).join("")}</div>`;
+}).join("");
+const ALL = GROUPS.flatMap((g) => g.ads);
+const linked = ALL.filter(urlOf).length;
+document.getElementById("n0").textContent = ALL.length;
+
+const allBtn = document.getElementById("all");
+allBtn.innerHTML = `${COPY}<span>Copy all ${linked} links</span>`;
+const flash = (b, t) => { const sp = b.querySelector("span"); const o = sp.textContent; sp.textContent = t; b.classList.add("done"); setTimeout(() => { sp.textContent = o; b.classList.remove("done"); }, 1600); };
+const copy = async (text, b) => { try { await navigator.clipboard.writeText(text); flash(b, "Copied"); } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); flash(b, ok ? "Copied" : "Copy failed"); } };
+document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", () => copy(b.dataset.url, b)));
+document.querySelectorAll(".copyg").forEach((b) => b.addEventListener("click", () => { const g = GROUPS.find((x) => x.key === b.dataset.g); copy(g.title + "\n" + listText(g.ads), b); }));
+allBtn.addEventListener("click", () => copy(GROUPS.map((g) => g.title + "\n" + listText(g.ads)).join("\n\n"), allBtn));
+// Carousel dots follow the swipe; tapping a dot jumps to that slide.
+document.querySelectorAll(".car").forEach((car) => {
+  const dots = [...car.nextElementSibling.children];
+  const on = () => { const k = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", j === k)); };
+  car.addEventListener("scroll", on, { passive: true });
+  dots.forEach((d, j) => d.addEventListener("click", () => { car.scrollTo({ left: j * car.clientWidth }); on(); }));
+});
+// Drive's player is drawn at 540x960 and scaled to the card.
+const players = () => document.querySelectorAll(".pv:not(.st)");
+const fit = () => players().forEach((p) => { p.firstElementChild.style.transform = "scale(" + p.clientWidth / 540 + ")"; });
+fit(); addEventListener("resize", fit);
+if (window.ResizeObserver) { const ro = new ResizeObserver(fit); players().forEach((p) => ro.observe(p)); }
+</script>
+</body>
+</html>
